@@ -1,0 +1,21 @@
+# Environnement de développement local : Postgres pour remplacer Supabase en local
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: planit
+      POSTGRES_USER: planit
+      POSTGRES_PASSWORD: planit_dev_password
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Supabase local via supabase CLI est recommandé pour l'auth.
+  # Lance : npx supabase start  (dans le dossier racine)
+
+volumes:
+  postgres_data:
